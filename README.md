@@ -1,5 +1,3 @@
-<!-- Improved compatibility of back to top link: See: https://github.com/othneildrew/Best-README-Template/pull/73 -->
-
 <a id="readme-top"></a>
 
 [![Contributors][contributors-shield]][contributors-url]
@@ -7,7 +5,7 @@
 [![Stargazers][stars-shield]][stars-url]
 [![Issues][issues-shield]][issues-url]
 [![License][license-shield]][license-url]
-[![LinkedIn][linkedin-shield]][linkedin-url]
+[![Trendshift][trendshift-shield]][trendshift-url]
 
 <br />
 <div align="center">
@@ -18,95 +16,81 @@
 <h3 align="center">PanIndex FreeBSD</h3>
 
   <p align="center">
-    FreeBSD build and packaging for PanIndex, a modern file indexing and sharing server. This project automates building PanIndex for FreeBSD using GitHub Actions and custom scripts.
+    High-performance FreeBSD build, cross-compilation, and release automation harness for PanIndex.
     <br />
-    <a href="https://github.com/LoveDoLove/panindex-freebsd"><strong>Explore the docs »</strong></a>
+    <a href="docs/whitepaper.md"><strong>Explore Whitepaper »</strong></a>
     <br />
     <br />
-    <a href="https://github.com/LoveDoLove/panindex-freebsd">View Demo</a>
+    <a href="docs/getting-started.md">Getting Started</a>
     &middot;
     <a href="https://github.com/LoveDoLove/panindex-freebsd/issues/new?labels=bug&template=bug-report---.md">Report Bug</a>
     &middot;
     <a href="https://github.com/LoveDoLove/panindex-freebsd/issues/new?labels=enhancement&template=feature-request---.md">Request Feature</a>
   </p>
+  <p align="center">
+    <a href="README_zh-CN.md">简体中文</a> | <strong>English</strong>
+  </p>
 </div>
 
-<details>
-  <summary>Table of Contents</summary>
-  <ol>
-    <li>
-      <a href="#about-the-project">About The Project</a>
-      <ul>
-        <li><a href="#built-with">Built With</a></li>
-      </ul>
-    </li>
-    <li>
-      <a href="#getting-started">Getting Started</a>
-      <ul>
-        <li><a href="#prerequisites">Prerequisites</a></li>
-        <li><a href="#installation">Installation</a></li>
-      </ul>
-    </li>
-    <li><a href="#usage">Usage</a></li>
-    
-    <li><a href="#contributing">Contributing</a></li>
-    <li><a href="#license">License</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="#acknowledgments">Acknowledgments</a></li>
-  </ol>
-</details>
+---
 
 ## About The Project
 
-PanIndex FreeBSD provides scripts and automation to build the PanIndex file indexing and sharing server for FreeBSD. It fetches the latest upstream release, configures the build environment, and produces FreeBSD-compatible binaries. This project is not the original PanIndex, but a downstream build/packaging effort for FreeBSD users.
+**PanIndex FreeBSD** is an enterprise-grade automated cross-compilation and release engineering harness designed to bring [PanIndex](https://github.com/px-org/PanIndex)—a lightning-fast file indexing and sharing platform—natively to the **FreeBSD** ecosystem. 
+
+While PanIndex delivers exceptional file browsing and indexing performance, deploying it on production FreeBSD servers requires robust CGO cross-compilation toolchains, precise sysroot management, and continuous release automation. This project bridges that gap.
+
+### Core Features
+
+- 🚀 **Automated FreeBSD Releases:** Daily CI pipelines (`.github/workflows/build.yml`) automatically fetch the latest upstream PanIndex releases, cross-compile for FreeBSD 15.1+, and publish production binaries.
+- ⚙️ **Precise Clang Sysroot Integration:** Fully supports CGO cross-compilation from Linux runners to FreeBSD using isolated base sysroots (`/opt/freebsd`).
+- 🔍 **Build Metadata Traceability:** Automatically injects precise Git commit SHAs, exact Go versions, build timestamps, and tags into binary `ldflags`.
+- 📖 **Comprehensive Documentation:** Fully structured technical guides, architecture deep-dives, and dual-language whitepapers under `docs/`.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-### Built With
+---
 
-- [Go](https://golang.org/)
-- [GitHub Actions](https://github.com/features/actions)
-- [FreeBSD](https://www.freebsd.org/)
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-## Getting Started
-
-To build PanIndex for FreeBSD locally, follow these steps.
+## Quick Start
 
 ### Prerequisites
+- Go 1.21+
+- Clang with cross-compilation target support
+- FreeBSD base sysroot (`base.txz`)
 
-- Go (latest version recommended)
-- Clang with FreeBSD cross-compilation support
-- Git
-- Bash
+### Local Build
+```bash
+# Clone the repository
+git clone https://github.com/LoveDoLove/panindex-freebsd.git
+cd panindex-freebsd
 
-### Installation
+# Set up FreeBSD sysroot (Linux host example)
+sudo mkdir -p /opt/freebsd
+wget -q https://download.freebsd.org/releases/amd64/15.1-RELEASE/base.txz
+sudo tar -xf base.txz -C /opt/freebsd
 
-1. Clone this repository:
-   ```sh
-   git clone https://github.com/LoveDoLove/panindex-freebsd.git
-   cd panindex-freebsd
-   ```
-2. Ensure you have a FreeBSD sysroot at `/opt/freebsd` (see GitHub Actions for setup example).
-3. Run the build script:
-   ```sh
-   bash build.sh
-   ```
-4. The resulting binary will be built for FreeBSD.
+# Run the build script
+bash build.sh
+```
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+## Documentation
+
+Explore our structured documentation suite in the `docs/` directory:
+- [Getting Started Guide](docs/getting-started.md)
+- [Architecture & Cross-Compilation](docs/architecture.md)
+- [Project Whitepaper (Bilingual)](docs/whitepaper.md)
+- [AI Agent Guidelines](AGENTS.md)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## Usage
-
-After building, deploy the resulting PanIndex binary to your FreeBSD system. For usage and configuration, refer to the [upstream PanIndex documentation](https://github.com/px-org/PanIndex).
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## Contributing
 
-Contributions are welcome! Please fork the repo and submit a pull request, or open an issue for suggestions and bug reports.
-
+Contributions, bug reports, and feature requests are welcome! 
 1. Fork the Project
 2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
 3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
@@ -115,11 +99,7 @@ Contributions are welcome! Please fork the repo and submit a pull request, or op
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-### Top contributors:
-
-<a href="https://github.com/LoveDoLove/panindex-freebsd/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=LoveDoLove/panindex-freebsd" alt="contrib.rocks image" />
-</a>
+---
 
 ## License
 
@@ -127,30 +107,17 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## Contact
-
-LoveDoLove - [@LoveDoLove](https://github.com/LoveDoLove)
-
-Project Link: [https://github.com/LoveDoLove/panindex-freebsd](https://github.com/LoveDoLove/panindex-freebsd)
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-## Sponsorship
-
-This project is proudly supported by [ZMTO](https://www.zmto.com) as part of their open-source VPS program. We extend our sincere gratitude to ZMTO for their valuable resources and commitment to empowering open-source innovation.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+---
 
 ## Acknowledgments
 
 - [PanIndex Upstream](https://github.com/px-org/PanIndex)
-- [FreeBSD Project](https://www.freebsd.org/)
+- [FreeBSD Project](https://www.freebsd.org)
 - [GitHub Actions](https://github.com/features/actions)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 <!-- MARKDOWN LINKS & IMAGES -->
-
 [contributors-shield]: https://img.shields.io/github/contributors/LoveDoLove/panindex-freebsd.svg?style=for-the-badge
 [contributors-url]: https://github.com/LoveDoLove/panindex-freebsd/graphs/contributors
 [forks-shield]: https://img.shields.io/github/forks/LoveDoLove/panindex-freebsd.svg?style=for-the-badge
@@ -161,6 +128,5 @@ This project is proudly supported by [ZMTO](https://www.zmto.com) as part of the
 [issues-url]: https://github.com/LoveDoLove/panindex-freebsd/issues
 [license-shield]: https://img.shields.io/github/license/LoveDoLove/panindex-freebsd.svg?style=for-the-badge
 [license-url]: https://github.com/LoveDoLove/panindex-freebsd/blob/main/LICENSE
-[linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
-[linkedin-url]: https://linkedin.com/in/
-[product-screenshot]: images/screenshot.png
+[trendshift-shield]: https://img.shields.io/badge/Trendshift-Trending-blue?style=for-the-badge&logo=trending
+[trendshift-url]: https://trendshift.io
